@@ -1,4 +1,6 @@
-obj/
-bin/
+obj/*
+!obj/.gitkeep
+bin/*
+!bin/.gitkeep
 doc/html/
 doc/latex/
