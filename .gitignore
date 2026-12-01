@@ -1,6 +1,6 @@
 obj/*
-!obj/.gitkeep
+!obj/README.md
 bin/*
-!bin/.gitkeep
+!bin/README.md
 doc/html/
 doc/latex/
