@@ -9,6 +9,7 @@
 #include<string>
 #include "Estudiante.h"
 #include "Asignatura.h"
+#include "Expediente.h"
 
 using namespace std;
 
@@ -22,6 +23,7 @@ class SistemaMatriculas{
         map<int, Estudiante> estudiantes; //{ID,estudiante}
         set<Asignatura> asignaturas; //asignaturas sin repetir
         map<string,set<int>> matriculas; //{asignatura, [Ids de los estudiantes]}
+        Expediente expediente; //expediente de todos los estudiantes
 
     public:
         //Estudiantes
@@ -85,21 +87,38 @@ class SistemaMatriculas{
         //Consultas
 
         /**
-         * @brief Lista los estudiantes del sistema ordenados por su identificador
-         */
+        * @brief Lista los estudiantes del sistema ordenados por su identificador
+        */
         void listarEstudiantes() const; //solo leen datos, no modifica, por eso el const
        
         /**
-         * @brief Lista las asignaturas del sistema
-         */
+        * @brief Lista las asignaturas del sistema
+        */
         
         void listarAsignaturas() const;
 
         /**
-         * @brief Consulta las asignaturas de un estudiante
-         * @param id Identificador del estudiante
-         */
+        * @brief Consulta las asignaturas de un estudiante
+        * @param id Identificador del estudiante
+        */
         
         void consultarAsignaturas(int id) const;
+
+
+        /**
+        * @brief Pone la nota de un estudiante en una asignatura en la que está matriculado.
+        *        Si ya tenía nota, se sobrescribe. La nota debe estar entre 0 y 10        
+        * @param asignatura Nombre de la asignatura
+        * @param nota Nota a asignar
+        */
+        void ponerNota(int id, const string& asignatura, double nota);
+
+        /**
+        * @brief Muestra el expediente de un estudiante: sus datos, sus notas y la nota media
+        * @param id Identificador del estudiante
+        */
+        void mostrarExpediente(int id) const;
+
+    
 };
 #endif

@@ -5,6 +5,23 @@
 
 using namespace std;
 
+/**
+* @brief Lee un número decimal del teclado, repitiendo hasta que sea válido
+* @param mensaje Texto que se muestra al usuario antes de leer
+* @return El número introducido
+*/
+double leerDecimal(const string& mensaje){
+    double valor;
+    cout<<mensaje;
+    while(!(cin>>valor)){ //mientras no se lea un numero
+        cout<<"Error, introduce un número: ";
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
+    cin.ignore(1000,'\n');
+    return valor;
+}
+
 
 /**
  * @brief Lee un número entero del teclado, repitiendo hasta que sea válido
@@ -53,7 +70,10 @@ void mostrarMenu(){
     cout<<"7. Listar estudiantes"<<endl;
     cout<<"8. Listar Asignaturas"<<endl;
     cout<<"9. Consultar Asignaturas de un estudiante"<<endl;
+    cout<<"10. Poner nota a un estudiante"<<endl;
+    cout<<"11. Mostrar expediente de un estudiante"<<endl;
     cout<<"0. Salir"<<endl;
+
     
 
 }
@@ -122,6 +142,20 @@ int main(){
             case 9:{
                 int id=leerEntero("ID estudiante: ");
                 sistema.consultarAsignaturas(id);
+                break;
+                
+            }
+            case 10:{
+                int id=leerEntero("ID estudiante: ");
+                string asignatura=leerTexto("nombre asignatura: ");
+                double nota=leerDecimal("nota: ");
+                sistema.ponerNota(id,asignatura,nota);
+                break;
+                
+            }
+            case 11:{
+                int id=leerEntero("ID estudiante: ");
+                sistema.mostrarExpediente(id);
                 break;
                 
             }
