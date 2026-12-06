@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 #include "SistemaMatriculas.h"
+#include "FiltroCurso.h"
 
 
 using namespace std;
@@ -76,6 +77,7 @@ void mostrarMenu(){
     cout<<"9. Consultar Asignaturas de un estudiante"<<endl;
     cout<<"10. Poner nota a un estudiante"<<endl;
     cout<<"11. Mostrar expediente de un estudiante"<<endl;
+    cout<<"12. Filtrar asignaturas por curso de un estudiante"<<endl;
     cout<<"0. Salir"<<endl;
 
     
@@ -86,6 +88,7 @@ int main(){
 
     SistemaMatriculas sistema; //creo el sistema
     int opcion;
+    FiltroCurso filtro;
     sistema.cargarEstudiantes("data/estudiantes.txt");
     sistema.cargarAsignaturas("data/asignaturas.txt");
 
@@ -163,6 +166,12 @@ int main(){
                 sistema.mostrarExpediente(id);
                 break;
                 
+            }
+            case 12:{
+                int id=leerEntero("ID estudiante: ");
+                int curso=leerEntero("Curso: ");
+                filtro.filtrarPorCurso(id, curso, sistema);
+                break;
             }
             case 0:{
                 cout<<"Saliendo..."<<endl;

@@ -133,6 +133,31 @@ class SistemaMatriculas{
          */
         void cargarAsignaturas(const string& nombreArchivo);
 
+
+        /**
+         * @brief Devuelve los estudiantes del sistema (solo lectura)
+         * @return Referencia constante al map de estudiantes
+         */
+        const map<int, Estudiante>& getEstudiantes() const { 
+            return estudiantes; 
+        }
+
+        /**
+         * @brief Devuelve las asignaturas del sistema (solo lectura)
+         * @return Referencia constante al set de asignaturas
+         */
+        const set<Asignatura>& getAsignaturas() const { 
+            return asignaturas;
+        }
+
+        /**
+         * @brief Devuelve las matrículas del sistema (solo lectura)
+         * @return Referencia constante al map de matrículas
+         */
+        const map<string, set<int>>& getMatriculas() const { 
+            return matriculas; 
+        }
+
     
 };
 #endif
