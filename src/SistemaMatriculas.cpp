@@ -1,6 +1,6 @@
 /**
-- @file SistemaMatriculas.cpp
-- @brief Implementación de los métodos de la clase SistemaMatriculas.
+* @file SistemaMatriculas.cpp
+ * @brief Implementación de los métodos de la clase SistemaMatriculas.
  */
 
 #include <fstream>

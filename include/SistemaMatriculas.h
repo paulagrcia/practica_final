@@ -107,7 +107,8 @@ class SistemaMatriculas{
 
         /**
         * @brief Pone la nota de un estudiante en una asignatura en la que está matriculado.
-        *        Si ya tenía nota, se sobrescribe. La nota debe estar entre 0 y 10        
+        *        Si ya tenía nota, se sobrescribe. La nota debe estar entre 0 y 10    
+        * @param id Identificador del estudiante    
         * @param asignatura Nombre de la asignatura
         * @param nota Nota a asignar
         */

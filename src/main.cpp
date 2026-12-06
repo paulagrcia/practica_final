@@ -1,3 +1,7 @@
+/**
+ * @file main.cpp
+ * @brief Programa principal: menú interactivo del sistema de matrículas
+ */
 #include <iostream>
 #include <string>
 #include "SistemaMatriculas.h"
