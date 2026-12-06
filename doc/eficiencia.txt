@@ -1,0 +1,141 @@
+Análisis de eficiencia
+
+
+1. Estructura Interna de set y map
+set y map utilizan por dentro una estructura llamada árbol binario de búsqueda equilibrado. Concretamente árboles rojo-negro que son un tipo de árbol equilibrado.
+
+
+Esto tiene una característica especial y es que los datos se organizan siguiendo un orden:
+
+
+* Los valores menores se colocan a la izquierda
+* Los valores mayores se colocan a la derecha
+
+
+Además de que el árbol está equilibrado por lo que intenta evitar que un lado tenga muchos más niveles que el otro evitando así que el árbol se convierta en una lista larga. 
+
+
+Esto hace que la búsqueda de un elemento sea más rápida porque cuando buscamos un elemento, comparamos su valor con el del nodo actual de manera que:
+
+
+* Si es menor, vamos hacia la izquierda
+* Si es mayor, vamos hacia la derecha
+* Si es igual, lo hemos encontrado
+
+
+De esta forma, vamos descartando gran parte de los elementos en cada paso, evitando tener que revisarlos todos. Por ello, buscar, insertar y eliminar elementos tiene una complejidad de O(log(n)).
+2. Eficiencia de inserción y búsqueda en set
+
+
+1. Búsqueda: O(log(n))
+
+
+Para buscar un elemento, compara su valor con el nodo actual
+
+
+* Si es menor, busca por la izquierda
+* Si es mayor busca por la derecha
+* Si es igual, lo encuentra
+
+
+Como el árbol está equilibrado no es necesario recorrer todos sus elementos por lo que su coste es O(log(n)).
+
+
+2. Inserción O(log(n))
+
+
+Cuando insertamos un elemento en un árbol binario de búsqueda set, como ya se ha comentado antes, primero busca dónde debería colocarlo siguiendo el orden del árbol, y después lo inserta en su posición correspondiente, y si fuera necesario, reorganiza el árbol para mantenerlo equilibrado, por ello su coste es O(log(n)).
+
+
+3. Eficiencia de inserción y búsqueda en map
+
+
+1. Inserción O(log(n))
+De la misma forma que con set, cuando insertamos un elemento en un map, tenemos 
+que indicar una clave y un valor, y el árbol usa dicha clave para decidir dónde colocar el elemento, siguiendo el orden de las claves, reorganizando el árbol si fuera necesario para mantenerlo equilibrado, por lo que su coste es O(log(n)).
+
+
+2. Búsqueda: O(log(n))
+
+
+De la misma manera que con set, cuando queremos buscar un valor, utilizamos su clave. El árbol compara la clave que buscamos con la clave del nodo actual:
+* Si es menor, busca por la izquierda.
+* Si es mayor, busca por la derecha.
+* Si es igual, encuentra el elemento y devuelve su valor.
+Como el árbol está equilibrado, no necesita recorrer todos los elementos. Por eso, su coste es O(log n).
+
+
+4. Coste de operaciones del sistema
+
+
+* n = número de estudiantes.
+* A = número de asignaturas.
+* k = número de estudiantes matriculados en una asignatura.
+* C = número total de notas guardadas en el expediente.
+
+
+* Alta de estudiante:        O(log(n))
+El sistema usa una inserción para incluir a un nuevo estudiante.
+* Baja de estudiante:        O(log(n) + A*log(k) + C) 
+Primero se busca y se borra del map de estudiantes: O(log(n)). Después, hay que quitarlo de todas las asignaturas en las que esté matriculado por lo que se recorren las A asignaturas y en cada una se borra el ID del estudiante del set de esa asignatura, por lo que sería log(k). Además, se borran sus notas del expediente, recorriendo la lista de notas: O(C)
+* Crear asignatura:          O(log(A))
+Igual que con el estudiante, el sistema usa una inserción para crear una nueva asignatura.
+* Eliminar asignatura:                 O(log(A) + k)
+En este caso se busca y se borra del set de asignaturas y del map de matrículas por lo que ese coste es O(log(A)). Al borrarla del map, también se borra su set de estudiantes matriculados, que tiene k elementos por lo que su coste total sería O(log(A) + k)
+
+
+* Matricular y Desmatricular:                O(log(n) + log(A) + log(k))
+En este caso se hacen 3 búsquedas o inserciones seguidas:
+1. Comprobar que el estudiante existe en el map: O(log(n))
+2. Buscar la asignatura en el map de matrículas: O(log(A))
+3. Insertar o borrar el Id en el set de esa asignatura: O(log(k))
+En el caso de que el estudiante ya esté matriculado, el set lo detecta y no lo duplica
+* Listar estudiantes:        O(n)
+En este caso, al estar el map de estudiantes ordenado, simplemente se recorre.
+* Listar asignaturas:        O(A)
+De la misma manera, al estar el set de asignaturas ordenado, simplemente se recorre.
+* Consultar asignaturas de un estudiante:          O(A*log(k))
+El map de matrículas va de asignatura a estudiante por lo que en este caso hay que recorrer las A asignaturas y en cada una buscar si su ID está en el set: O(log(k)) cada vez.
+
+
+* Poner nota                O(log(n) + log(A) + log(k) + C) 
+En este caso se comprueba que el estudiante existe (log n), que la asignatura también existe (log A) y que está matriculado en ella (log k). Después se recorre la lista de notas para ver si tenía ya nota en esa asignatura O(C).
+* Mostrar expediente                O(log(n) + C) 
+Se busca al estudiante en el map (log n) y se recorre la lista de notas para mostrar las suyas y calcular la media: O(C).
+* Cargar ficheros                O(n*log(n)) y O(A*log(A))
+   * Por cada línea del fichero se hace un alta o se crea una asignatura, que cuesta O(log n) u O(log A). Como hay n o A líneas, se multiplica.
+
+
+5. Escalabilidad
+Gracias a que set y map son árboles equilibrados, las operaciones principales (dar de alta, matricular, buscar un estudiante…) cuestan O(log(n)). Esto hace que el sistema escale bien ya que aunque el número de datos crezca mucho, el número de pasos crece muy poco.
+
+
+Por ejemplo,  para buscar un estudiante:
+
+
+* Con 1000 estudiantes: log(1000) aproximadamente 10 pasos.
+* Con 1000000 estudiantes: log(1000000) aproximadamente 20 pasos.
+
+
+Como podemos ver, multiplicando los estudiantes por 1000,  el tiempo solo se duplica.
+
+
+Si en lugar de map, hubiéramos usado un vector sin ordenar, habría que recorrer todos los estudiantes uno a uno, siendo entonces hasta 1000000 pasos para 1000000 estudiantes. Además de que para listar los estudiantes, habría que ordenarlos cada vez, mientras que con map ya están ordenados.
+
+
+Por lo tanto, el uso de set y map permite que el sistema funcione de manera más eficiente aunque tenga muchos estudiantes y asignaturas.
+6. Punto débil del diseño
+Las operaciones más lentas del sistema son:
+
+
+* Consultar las asignaturas de un estudiante: O(A*log(k))
+* Dar de baja a un estudiante: O(log(n) + A*log(k) + C)
+
+
+El motivo es que el map de matrículas va de asignaturas a estudiantes y no al revés. Para saber en qué asignaturas está un estudiante no se puede ir directamente a él: hay que recorrer todas las asignaturas y mirar en cada una si está el ID del estudiante. Con un número elevado de asignaturas, esto se convierte en un proceso lento.
+
+
+Algo similar ocurre con el expediente: todas las notas están en una misma lista, así que para ver las notas de un estudiante hay que recorrerlas todas (O(C)).
+
+
+Una posible mejora sería añadir un segundo map que vaya de estudiante a sus asignaturas, map<int, set<string>>. De esta forma el coste de consultar las asignaturas de un estudiante sería O(log(n)) y no haría falta recorrer todas las asignaturas.
