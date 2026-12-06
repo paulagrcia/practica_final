@@ -1,0 +1,23 @@
+Pruebas realizadas:
+
+Todas las pruebas se han hecho ejecutando ./bin/matriculas desde la carpeta principal de la práctica, con los datos de ejemplo de data/estudiantes.txt y data/asignaturas.txt cargados al arrancar el programa.
+
+Prueba 1: Matricular a un estudiante que ya está matriculado
+Prueba: matricular al estudiante 1 en la asignatura Calculo (opción 5 del menú) y después intentar matricularlo otra vez en la misma asignatura
+Resultado esperado: la primera vez se matricula y la segunda da error y no se duplica la matrícula
+Resultado obtenido: la segunda vez el programa muestra "Error: el estudiante ya está matriculado en Calculo"  por lo que es el resultado que esperábamos.
+
+Prueba 2: Eliminar un estudiante con matrículas activas
+Prueba: matricular al estudiante 2 en Algoritmica y en Calculo, comprobar sus asignaturas (opción 9), darlo de baja (opción 2), volver a dar de alta un estudiante con el mismo ID (opción 1) y consultar de nuevo sus asignaturas (opción 9).
+Resultado esperado: al darlo de baja, el estudiante desaparece del sistema y de todas las asignaturas en las que estaba matriculado.
+Resultado obtenido: antes de la baja aparecen Algoritmica y Calculo. Tras la baja y el nuevo alta, el programa muestra "El estudiante con ID 2 no está matriculado en ninguna asignatura", por lo que la baja lo eliminó también de sus matrículas. Es el resultado que esperábamos.
+
+Prueba 3: Consultar información inexistente
+Prueba: consultar las asignaturas del estudiante 99 (opción 9) y matricular al estudiante 1 en la asignatura "Fisica" (opción 5), que no existen.
+Resultado esperado: mensaje de error, sin que el programa falle.
+Resultado obtenido: "Error: no existe ningún estudiante con el ID 99" y "Error: no existe la asignatura Fisica". El programa sigue funcionando con normalidad
+
+Prueba 4: Listados completos y ordenados
+Prueba: listar los estudiantes (opción 7) y las asignaturas (opción 8).
+Resultado esperado: estudiantes ordenados por ID y asignaturas ordenadas alfabéticamente por nombre.
+Resultado obtenido: los estudiantes salen ordenados del 1 al 10 (sin el 2, que se dio de baja en la prueba anterior) y las asignaturas en orden alfabético, desde "Algoritmica" hasta "Sistemas Operativos"
