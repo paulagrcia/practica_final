@@ -1,0 +1,9 @@
+Fundamentos de Programacion;6;1
+Calculo;6;1
+Metodologia de la Programacion;6;1
+Estructuras de Datos;6;2
+Algoritmica;6;2
+Sistemas Operativos;6;2
+Fundamentos de Bases de Datos;6;2
+Redes y Sistemas Distribuidos;6;3
+Ingenieria de Servidores;6;4
