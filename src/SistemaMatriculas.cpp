@@ -3,6 +3,8 @@
 - @brief Implementación de los métodos de la clase SistemaMatriculas.
  */
 
+#include <fstream>
+
 #include "SistemaMatriculas.h"
 
 void SistemaMatriculas::altaEstudiante(int id, const string& nombre){
@@ -175,4 +177,37 @@ void SistemaMatriculas::mostrarExpediente(int id) const{
 
     it->second.mostrar();
     expediente.mostrarNotas(id);
+}
+
+void SistemaMatriculas::cargarEstudiantes(const string& nombreArchivo) {
+    ifstream archivo(nombreArchivo);
+
+    if(!archivo){
+        cout << "Error: no se pudo abrir el archivo " << nombreArchivo << endl;
+        return;
+    }
+
+    string idTexto, nombre;
+    while(getline(archivo, idTexto, ';')){ // con esto se lee hasta ;
+        getline(archivo, nombre); // con esto se lee hasta el final de la línea
+        altaEstudiante(stoi(idTexto), nombre); // convierto el id a entero y doy de alta al estudiante
+    }
+    archivo.close();
+}
+
+void SistemaMatriculas::cargarAsignaturas(const string& nombreArchivo) {
+    ifstream archivo(nombreArchivo);
+
+    if(!archivo){
+        cout << "Error: no se pudo abrir el archivo " << nombreArchivo << endl;
+        return;
+    }
+
+    string asignatura, creditosTexto, cursoTexto;
+    while(getline(archivo, asignatura, ';')){
+        getline(archivo, creditosTexto, ';');
+        getline(archivo, cursoTexto);
+        crearAsignatura(asignatura, stoi(creditosTexto), stoi(cursoTexto));
+    }
+    archivo.close();
 }

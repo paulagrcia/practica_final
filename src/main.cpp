@@ -82,7 +82,8 @@ int main(){
 
     SistemaMatriculas sistema; //creo el sistema
     int opcion;
-
+    sistema.cargarEstudiantes("data/estudiantes.txt");
+    sistema.cargarAsignaturas("data/asignaturas.txt");
 
     do{
         mostrarMenu(); //muestro el menú con las opciones

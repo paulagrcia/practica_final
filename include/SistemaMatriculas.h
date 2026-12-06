@@ -119,6 +119,19 @@ class SistemaMatriculas{
         */
         void mostrarExpediente(int id) const;
 
+
+        /**
+         * @brief Carga los estudiantes desde un fichero con el formato "ID;Nombre" en cada línea
+         * @param nombreArchivo Ruta del archivo
+         */
+        void cargarEstudiantes(const string& nombreArchivo);
+
+        /**
+         * @brief Carga las asignaturas desde un fichero con el formato "Nombre;Créditos;Curso" en cada línea
+         * @param nombreArchivo Ruta del archivo
+         */
+        void cargarAsignaturas(const string& nombreArchivo);
+
     
 };
 #endif
