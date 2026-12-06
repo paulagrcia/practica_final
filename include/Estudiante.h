@@ -33,7 +33,7 @@ class Estudiante {
         * @param id Identificador único del estudiante.
         * @param nombre Nombre completo del estudiante.
         */
-        Estudiante(int id, const& nombre);
+        Estudiante(int id, const string& nombre);
 
         /**
         * @brief Obtiene el identificador del estudiante.

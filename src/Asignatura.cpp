@@ -7,7 +7,7 @@
 
 Asignatura::Asignatura() : asignatura(""), creditos(0), curso(0) {}
 
-Asignatura::Asignatura(const string& asignatura, int creditos, int curso) : nombre(nombre), creditos(creditos), curso(curso) {}
+Asignatura::Asignatura(const string& asignatura, int creditos, int curso) : asignatura(asignatura), creditos(creditos), curso(curso) {}
 
 string Asignatura::getAsignatura() const {
     return asignatura;

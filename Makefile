@@ -1,9 +1,9 @@
 CXX = g++
 CXXFLAGS = -Wall -g -I./include
 
-# Regla principal: el ejecutable
-bin/matriculas: obj/main.o obj/Estudiante.o obj/Asignatura.o obj/Expediente.o
-	$(CXX) -o bin/matriculas obj/main.o obj/Estudiante.o obj/Asignatura.o obj/Expediente.o
+# El ejecutable
+bin/matriculas: obj/main.o obj/Estudiante.o obj/Asignatura.o obj/Expediente.o obj/SistemaMatriculas.o
+	$(CXX) -o bin/matriculas obj/main.o obj/Estudiante.o obj/Asignatura.o obj/Expediente.o obj/SistemaMatriculas.o
 
 # Cada .o se crea a partir de su .cpp
 obj/main.o: src/main.cpp include/SistemaMatriculas.h include/Estudiante.h include/Asignatura.h include/Expediente.h
@@ -17,6 +17,9 @@ obj/Asignatura.o: src/Asignatura.cpp include/Asignatura.h
 
 obj/Expediente.o: src/Expediente.cpp include/Expediente.h
 	$(CXX) $(CXXFLAGS) -c src/Expediente.cpp -o obj/Expediente.o
+
+obj/SistemaMatriculas.o: src/SistemaMatriculas.cpp include/SistemaMatriculas.h include/Estudiante.h include/Asignatura.h include/Expediente.h
+	$(CXX) $(CXXFLAGS) -c src/SistemaMatriculas.cpp -o obj/SistemaMatriculas.o
 
 
 # Limpieza antes de entregar
