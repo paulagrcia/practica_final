@@ -10,6 +10,7 @@
 #include "Estudiante.h"
 #include "Asignatura.h"
 #include "Expediente.h"
+#include "Historial.h" // añadido para que funcione la clase extra Historial
 
 using namespace std;
 
@@ -24,6 +25,7 @@ class SistemaMatriculas{
         set<Asignatura> asignaturas; //asignaturas sin repetir
         map<string,set<int>> matriculas; //{asignatura, [Ids de los estudiantes]}
         Expediente expediente; //expediente de todos los estudiantes
+        Historial historial;
 
     public:
         //Estudiantes
@@ -43,10 +45,13 @@ class SistemaMatriculas{
         void bajaEstudiante(int id);
 
 
+        /**
+         * @brief Muestra el historial de operaciones realizadas en el sistema
+         */
 
+        void mostrarHistorial() const; // es lo que hace que muestre por pantalla 
 
-
-        //Asignaturas
+        
 
         /**
          * @brief Crea una nueva asignatura en el sistema

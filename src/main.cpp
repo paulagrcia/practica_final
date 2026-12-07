@@ -78,6 +78,7 @@ void mostrarMenu(){
     cout<<"10. Poner nota a un estudiante"<<endl;
     cout<<"11. Mostrar expediente de un estudiante"<<endl;
     cout<<"12. Filtrar asignaturas por curso de un estudiante"<<endl;
+    cout <<"13. Ver historial de operaciones" << endl;
     cout<<"0. Salir"<<endl;
 
     
@@ -171,6 +172,10 @@ int main(){
                 int id=leerEntero("ID estudiante: ");
                 int curso=leerEntero("Curso: ");
                 filtro.filtrarPorCurso(id, curso, sistema);
+                break;
+            }
+            case 13:{
+                sistema.mostrarHistorial();
                 break;
             }
             case 0:{

@@ -105,6 +105,11 @@ Se busca al estudiante en el map (log n) y se recorre la lista de notas para mos
 * Cargar ficheros                O(n*log(n)) y O(A*log(A))
    * Por cada línea del fichero se hace un alta o se crea una asignatura, que cuesta O(log n) u O(log A). Como hay n o A líneas, se multiplica.
 
+* Filtrar asignaturas por curso:   O(log(n) + A*(log(k) + log(A)))
+Se busca al estudiante (log n). Después se recorren las A asignaturas del
+map de matrículas. 
+En cada una se mira si está el estudiante (log k) y, si está, se busca la asignatura en el set para ver su curso (log A).
+
 
 5. Escalabilidad
 Gracias a que set y map son árboles equilibrados, las operaciones principales (dar de alta, matricular, buscar un estudiante…) cuestan O(log(n)). Esto hace que el sistema escale bien ya que aunque el número de datos crezca mucho, el número de pasos crece muy poco.
