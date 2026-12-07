@@ -72,6 +72,7 @@ Como el árbol está equilibrado, no necesita recorrer todos los elementos. Por 
 * A = número de asignaturas.
 * k = número de estudiantes matriculados en una asignatura.
 * C = número total de notas guardadas en el expediente.
+* H = número de operaciones guardadas en el historial
 
 
 * Alta de estudiante:        O(log(n))
@@ -109,6 +110,13 @@ Se busca al estudiante en el map (log n) y se recorre la lista de notas para mos
 Se busca al estudiante (log n). Después se recorren las A asignaturas del
 map de matrículas. 
 En cada una se mira si está el estudiante (log k) y, si está, se busca la asignatura en el set para ver su curso (log A).
+
+* Registrar una operación en el historial    O(1)
+Cada vez que se hace una operación (alta, baja, crear o eliminar una asignatura, matricular, desmatricular o poner nota) se guarda un texto en la pila del hisotrial con push. Insertar en la cima de la pila cuesta O(1) así que no cambia el coste de ninguna de las operaciones anteriores
+
+* Mostrar historial     O(h)
+Para mostrar todas las operaciones de la más reciente a la más antigua se hace una copia de la pila y se van sacando los elementos con pop y top, uno a uno hasta vaciarla. Como hay h operaciones guardadas, el coste es O(h). Se usa una copia para no vaciar la pila original
+
 
 
 5. Escalabilidad
