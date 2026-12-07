@@ -55,7 +55,7 @@ data/estudiantes.txt (formato ID;Nombre) y data/asignaturas.txt
   acceso por posición.
 
 - vector<Asignatura> (FiltroCurso): guarda las asignaturas filtradas por
-  curso. [Justificación de Laura]
+  curso. 
 
 - stack<string> (Historial): guarda las operaciones realizadas en orden
   LIFO. Como interesa ver primero lo último que se ha hecho, la pila encaja
